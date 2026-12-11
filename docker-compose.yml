@@ -1,0 +1,17 @@
+services:
+  vision-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      VISION_MODEL_PATH: ${VISION_MODEL_PATH:-yolov8n.pt}
+      VISION_CONF: ${VISION_CONF:-0.35}
+      VISION_IOU: ${VISION_IOU:-0.5}
+      VISION_IMGSZ: ${VISION_IMGSZ:-640}
+      VISION_DEVICE: ${VISION_DEVICE:-}
+      VISION_CORS_ORIGINS: ${VISION_CORS_ORIGINS:-*}
+    # Kendi modelinizi kullanmak için:
+    # volumes:
+    #   - ./models:/models
+    # ve VISION_MODEL_PATH=/models/model.pt verin.
+    restart: unless-stopped
