@@ -16,6 +16,29 @@ Bu proje; bir görüntü işleme modelinin **gerçek bir sisteme nasıl entegre 
 - Docker + docker-compose
 - Testlerde modeli sahte (fake) servisle değiştirerek hızlı ve bağımsız test
 
+## Demo
+
+Servis `bus.jpg` üzerinde çalıştırıldığında dönen gerçek yanıt (`POST /detect`):
+
+```json
+{"width": 810, "height": 1080, "count": 4, "detections": [ {"class_name": "bus", "confidence": 0.8733}, {"class_name": "person", "confidence": 0.8657}, {"class_name": "person", "confidence": 0.8527}, {"class_name": "person", "confidence": 0.8253} ]}
+```
+
+Tam yanıt: [`demo/detect_response.json`](demo/detect_response.json)
+
+`POST /detect/annotated` çıktısı ([`demo/annotated_bus.jpg`](demo/annotated_bus.jpg), 351 KB JPEG):
+
+![Annotated çıktı](demo/annotated_bus.jpg)
+
+Aynı sonucu kendiniz üretmek için:
+
+```bash
+uvicorn app.main:app --port 8000
+
+curl -X POST http://localhost:8000/detect -F "file=@bus.jpg" -o demo/detect_response.json
+curl -X POST http://localhost:8000/detect/annotated -F "file=@bus.jpg" -o demo/annotated_bus.jpg
+```
+
 ## Kurulum
 
 ```bash
@@ -129,6 +152,7 @@ services:
 │   └── settings.py      # ortam değişkenleri
 ├── tests/
 │   └── test_api.py
+├── demo/                # README'de gösterilen gerçek API çıktıları
 ├── Dockerfile
 ├── docker-compose.yml
 └── requirements.txt
